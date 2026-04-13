@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Lumière — Paris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f9f6f1;
+      --warm-white: #fdfbf8;
+      --gold: #b8985a;
+      --gold-light: #d4b97a;
+      --dark: #1a1814;
+      --mid: #6b6458;
+      --border: rgba(184,152,90,0.2);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--dark);
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(253,251,248,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--dark);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--mid);
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px;
+      background: url('https://images.pexels.com/photos/695193/lobby.jpg') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(184,152,90,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      color: var(--dark);
+    }
+
+    .hero h1 em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--mid);
+      max-width: 400px;
+      margin: 0 auto 44px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-primary {
+      padding: 14px 40px;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover { background: var(--dark); }
+
+    .btn-outline {
+      padding: 14px 40px;
+      background: transparent;
+      color: var(--dark);
+      border: 0.5px solid rgba(26,24,20,0.35);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-ornament {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .hero-ornament::after {
+      content: '';
+      width: 0.5px;
+      height: 48px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 96px 48px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 48px;
+      color: var(--dark);
+    }
+
+    /* ── ROOMS ── */
+    #rooms { background: var(--warm-white); }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      border: 0.5px solid var(--border);
+    }
+
+    .room-card {
+      background: var(--warm-white);
+      border: 0.5px solid var(--border);
+      padding: 36px 32px;
+      transition: background 0.3s;
+      position: relative;
+    }
+    .room-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+      
+
+    .room-card:hover { background: var(--cream); }
+
+    .room-icon {
+      width: 48px;
+      height: 48px;
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 20px;
+    }
+
+    .room-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .room-desc {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .room-features {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .room-feature {
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .room-feature::before {
+      content: '—';
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    .room-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 0.5px solid var(--border);
+      padding-top: 20px;
+      margin-top: auto;
+    }
+
+    .room-price {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--dark);
+    }
+
+    .room-price small {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    .room-select {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      padding: 0;
+      transition: color 0.3s;
+    }
+
+    .room-select:hover { color: var(--dark); }
+
+    /* ── AMENITIES ── */
+    #amenities { background: var(--cream); }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .amenity {
+      padding: 28px 24px;
+      border: 0.5px solid var(--border);
+      background: var(--warm-white);
+      transition: border-color 0.3s;
+    }
+
+    .amenity:hover { border-color: var(--gold); }
+
+    .amenity-icon { font-size: 22px; margin-bottom: 16px; }
+
+    .amenity-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .amenity-sub {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--dark); border-bottom: none; }
+
+    #gallery .section-eyebrow { color: var(--gold-light); }
+    #gallery .section-title { color: #f9f6f1; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 4px;
+    }
+
+    .gallery-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-cell:first-child { grid-row: 1 / 3; font-size: 64px; }
+
+    .g1 { background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945') center/cover; }
+    .g2 { background: url('https://images.unsplash.com/photo-1582719508461-905c673771fd') center/cover; }
+    .g3 { background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5') center/cover; }
+    .g4 { background: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511') center/cover; }
+    .g5 { background: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb') center/cover; }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 16px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(249,246,241,0.5);
+      background: linear-gradient(transparent, rgba(0,0,0,0.4));
+    }
+
+    /* ── BOOKING ── */
+    #booking { background: var(--warm-white); }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .booking-info p {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    .booking-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .booking-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 16px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .booking-detail-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .booking-detail-val {
+      font-size: 13px;
+      color: var(--dark);
+    }
+
+    .booking-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .form-group label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 0.5px solid rgba(107,100,88,0.3);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--dark);
+      outline: none;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b8985a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+      background-color: transparent;
+    }
+
+    .price-summary {
+      padding: 16px 20px;
+      background: var(--cream);
+      border: 0.5px solid var(--border);
+      font-size: 13px;
+      color: var(--mid);
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+    }
+
+    .price-summary strong { color: var(--dark); font-weight: 500; }
+
+    .success-banner {
+      display: none;
+      padding: 20px 24px;
+      background: var(--cream);
+      border: 0.5px solid var(--gold);
+      border-left: 3px solid var(--gold);
+    }
+
+    .success-banner p {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    .success-banner strong { color: var(--dark); font-weight: 500; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 28px; }
+
+    .contact-item {}
+
+    .contact-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .contact-val {
+      font-size: 14px;
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    .map-box {
+      height: 280px;
+      background: #e8e4dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--mid);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      border: 0.5px solid var(--border);
+    }
+
+    .map-box-icon { font-size: 28px; margin-bottom: 4px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(249,246,241,0.4);
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(249,246,241,0.7);
+    }
+
+    .footer-copy { font-size: 11px; letter-spacing: 0.08em; }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(249,246,241,0.35);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      .booking-layout { grid-template-columns: 1fr; gap: 40px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-cell:first-child { grid-row: auto; grid-column: 1 / -1; height: 220px; font-size: 48px; }
+      .gallery-cell { height: 140px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Maison Lumière</div>
+  <ul class="nav-links">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Reserve</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-eyebrow">Paris, 8ème arrondissement · Est. 1924</div>
+  <h1>Where <em>light</em><br>finds its home</h1>
+  <p class="hero-sub">A refined retreat in the heart of Paris — intimate spaces, timeless elegance, and service that anticipates your every wish.</p>
+  <div class="hero-actions">
+    <a href="#booking" class="btn-primary">Reserve a room</a>
+    <a href="#rooms" class="btn-outline">Discover the hotel</a>
+  </div>
+  <div class="hero-ornament">Scroll</div>
+</div>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-inner">
+    <div class="section-eyebrow">Accommodations</div>
+    <div class="section-title">Rooms & suites</div>
+    <div class="rooms-grid">
+
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a" class="room-img">
+        <div class="room-name">Deluxe Room</div>
+        <p class="room-desc">Overlooking the courtyard garden, with hand-crafted furnishings, original parquet floors, and a marble en suite bathroom.</p>
+        <div class="room-features">
+          <div class="room-feature">32 m² · Courtyard view</div>
+          <div class="room-feature">King or twin beds</div>
+          <div class="room-feature">Marble en suite</div>
+          <div class="room-feature">Nespresso & minibar</div>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">$120 <small>/ night</small></div>
+          <button class="room-select" onclick="selectRoom('Deluxe Room', 120)">Select →</button>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427" class="room-img">
+        <div class="room-name">Junior Suite</div>
+        <p class="room-desc">A separate sitting room, Haussmann-style windows, and views of the private gardens. Deep-soak bathtub and walk-in rain shower.</p>
+        <div class="room-features">
+          <div class="room-feature">54 m² · Garden view</div>
+          <div class="room-feature">King bed + sitting room</div>
+          <div class="room-feature">Freestanding bathtub</div>
+          <div class="room-feature">Pillow menu & turndown</div>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">$320 <small>/ night</small></div>
+          <button class="room-select" onclick="selectRoom('Junior Suite', 320)">Select →</button>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461" class="room-img">
+        <div class="room-name">Prestige Suite</div>
+        <p class="room-desc">Our finest accommodation. Panoramic rooftop terrace, a dining room for private dinners, and a dedicated butler available around the clock.</p>
+        <div class="room-features">
+          <div class="room-feature">110 m² · Panoramic Paris view</div>
+          <div class="room-feature">Private terrace</div>
+          <div class="room-feature">Butler & in-room dining</div>
+          <div class="room-feature">Complimentary transfers</div>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">$580 <small>/ night</small></div>
+          <button class="room-select" onclick="selectRoom('Prestige Suite', 580)">Select →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="section-inner">
+    <div class="section-eyebrow">Experiences</div>
+    <div class="section-title">Hotel amenities</div>
+    <div class="amenities-grid">
+      <div class="amenity">
+        <div class="amenity-name">Restaurant Lumière</div>
+        <div class="amenity-sub">Michelin-starred French cuisine. Breakfast, lunch & dinner service daily.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-name">Wine Cellar Bar</div>
+        <div class="amenity-sub">Over 600 curated labels. Private tastings available by appointment.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-name">Spa & Wellness</div>
+        <div class="amenity-sub">Full-service spa, heated pool, steam room & private treatment suites.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-name">Fitness Centre</div>
+        <div class="amenity-sub">Open 24 hours. Personal training and yoga sessions on request.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-name">Valet Parking</div>
+        <div class="amenity-sub">Secure underground garage with EV charging available.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-name">Concierge</div>
+        <div class="amenity-sub">Theatre bookings, private tours, restaurant reservations & more.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-eyebrow">Gallery</div>
+    <div class="section-title">The hotel</div>
+    <div class="gallery-grid">
+      <div class="gallery-cell g1"><div class="gallery-caption">Grand Lobby</div></div>
+      <div class="gallery-cell g2"><div class="gallery-caption">Suite bathroom</div></div>
+      <div class="gallery-cell g3"><div class="gallery-caption">Restaurant Lumière</div></div>
+      <div class="gallery-cell g4"><div class="gallery-caption">Courtyard garden</div></div>
+      <div class="gallery-cell g5"><div class="gallery-caption">The Spa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="section-eyebrow">Reservations</div>
+    <div class="section-title">Book your stay</div>
+    <div class="booking-layout">
+
+      <div class="booking-info">
+        <p>We invite you to experience Paris at its most refined. Every detail of your stay is attended to with care — from the moment you arrive to the moment you depart.</p>
+        <div class="booking-detail">
+          <div class="booking-detail-item">
+            <div class="booking-detail-label">Check-in</div>
+            <div class="booking-detail-val">From 10:00 AM</div>
+          </div>
+          <div class="booking-detail-item">
+            <div class="booking-detail-label">Check-out</div>
+            <div class="booking-detail-val">Until 12:00 PM</div>
+          </div>
+          <div class="booking-detail-item">
+            <div class="booking-detail-label">Cancellation</div>
+            <div class="booking-detail-val">Free cancellation up to 48h before arrival</div>
+          </div>
+          <div class="booking-detail-item">
+            <div class="booking-detail-label">Payment</div>
+            <div class="booking-detail-val">All major cards accepted. No charge until arrival.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="booking-form" id="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Check-in date</label>
+              <input type="date" id="checkin" onchange="updatePrice()" />
+            </div>
+            <div class="form-group">
+              <label>Check-out date</label>
+              <input type="date" id="checkout" onchange="updatePrice()" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Room type</label>
+              <select id="roomtype" onchange="updatePrice()">
+                <option value="120">Deluxe Room — $120 / night</option>
+                <option value="320">Junior Suite — $320 / night</option>
+                <option value="580">Prestige Suite — $580 / night</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Guests</label>
+              <select id="guests">
+                <option>1 guest</option>
+                <option selected>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First name</label>
+              <input type="text" id="fname" placeholder="Sothun" />
+            </div>
+            <div class="form-group">
+              <label>Last name</label>
+              <input type="text" id="lname" placeholder="Ly" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="email" placeholder="Sothun@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Special requests (optional)</label>
+            <textarea id="requests" rows="3" placeholder="Early check-in, dietary requirements, celebrations…" style="resize: vertical;"></textarea>
+          </div>
+          <div class="price-summary" id="price-summary">Select your dates to see a price summary.</div>
+          <button class="btn-primary" onclick="submitBooking()" style="width: 100%; text-align: center;">Confirm reservation</button>
+        </div>
+
+        <div class="success-banner" id="success-banner">
+          <p><strong>Reservation received.</strong> Thank you for choosing Maison Lumière. A confirmation has been sent to your email address. We look forward to welcoming you to Paris.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Find us</div>
+    <div class="section-title">Contact & location</div>
+    <div class="contact-layout">
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-label">Address</div>
+          <div class="contact-val">
+            92 Rukhak Vithei<br>
+            Phnom Penh 12302, Cambodia<div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Reservations</div>
+          <div class="contact-val">+885 96 518 7383<br>reservations@maisonlumiere.Cam</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Reception</div>
+          <div class="contact-val">Open 24 hours, every day</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Nearest Mall</div>
+          <div class="contact-val">Exchange Sqaure<br>Night Market</div>
+      </div>
+      <div class="map-box">
+        <div class="map-box-icon"></div>
+        <div>92 Rukhak Vithei, Phnom Penh</div>
+        <div style="margin-top: 8px; font-size: 10px; opacity: 0.6; letter-spacing: 0.12em; text-transform: uppercase;">Embed Google Maps here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Maison Lumière</div>
+  <div class="footer-copy">© 2026 Maison Lumière. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Press</a>
+  </div>
+</footer>
+
+<script>
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = today;
+  document.getElementById('checkout').min = today;
+
+  function updatePrice() {
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+    const rate = parseInt(document.getElementById('roomtype').value);
+    const el = document.getElementById('price-summary');
+
+    if (ci && co) {
+      const d1 = new Date(ci), d2 = new Date(co);
+      const nights = Math.round((d2 - d1) / 86400000);
+      if (nights > 0) {
+        const total = nights * rate;
+        el.innerHTML = '<strong>' + nights + ' night' + (nights > 1 ? 's' : '') + '</strong> &nbsp;·&nbsp; $' + rate.toLocaleString() + '/night &nbsp;·&nbsp; Total: <strong>€' + total.toLocaleString() + '</strong>';
+      } else {
+        el.textContent = 'Check-out must be after check-in.';
+      }
+    } else {
+      el.textContent = 'Select your dates to see a price summary.';
+    }
+  }
+
+  function selectRoom(name, price) {
+    const sel = document.getElementById('roomtype');
+    sel.value = price;
+    updatePrice();
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function submitBooking() {
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!ci || !co) { alert('Please select your check-in and check-out dates.'); return; }
+    if (!fname) { alert('Please enter your first name.'); return; }
+    if (!email) { alert('Please enter your email address.'); return; }
+
+    document.getElementById('booking-form').style.display = 'none';
+    document.getElementById('success-banner').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
